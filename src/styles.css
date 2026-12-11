@@ -115,3 +115,27 @@ legend { font-weight: 600; margin-bottom: 0.25rem; }
 .confirm p { margin: 0; }
 .btn.danger { background: var(--red); color: #fff; }
 .btn.danger-outline { background: #fff; color: var(--red); border-color: #efc7c3; }
+
+/* UC8 plants and care */
+.page-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.btn.small { min-height: 40px; padding: 0.4rem 0.9rem; font-size: 0.9rem; }
+.badge.danger { background: var(--red-bg); color: var(--red); }
+.due-overdue { color: var(--red); font-weight: 600; }
+.due-today { color: var(--amber); font-weight: 600; }
+.tasks, .history { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
+.task { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; }
+.task + .task, .history li + li { border-top: 1px solid var(--line); }
+.task-text { display: grid; flex: 1; gap: 0.15rem; }
+.history li { display: flex; gap: 0.75rem; padding: 0.6rem 0; }
+.history li > span:last-child { display: grid; }
+.count { display: inline-block; min-width: 1.5rem; padding: 0 0.4rem; border-radius: 999px; background: var(--green-100); font-size: 0.85rem; text-align: center; }
+.stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.25rem; font-size: 0.7rem; text-align: center; color: var(--muted); }
+.stages li { display: grid; gap: 0.15rem; padding: 0.4rem 0.1rem; border-radius: 8px; }
+.stages li span { font-size: 1.2rem; }
+.stages li[aria-current='step'] { background: var(--green-100); color: var(--green-900); font-weight: 700; }
+.schedule-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 0.75rem; }
+.schedule-row .error { flex-basis: 100%; }
+.interval { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); }
+.interval input { width: 4.5rem; font: inherit; padding: 0.5rem; border: 1px solid var(--line); border-radius: 8px; min-height: 44px; }
+.interval input[aria-invalid='true'] { border-color: var(--red); }
+.log-form { display: grid; gap: 0.75rem; }

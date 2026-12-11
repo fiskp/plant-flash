@@ -58,5 +58,5 @@ whose `user_id` (or `id` for profiles) is their own.
 | 5 | Backend database | Joseph Huynh | `supabase/`, `scripts/migrate.mjs`, `scripts/plant-demo.mjs` |
 | 6 | Dashboard shell and navigation | Joanna Keziah Austin | `src/shell/`, `src/pages/`, `src/settings/SettingsPage.jsx` |
 | 7 | User profile and preferences | Thrity Golzari, Brian Gomez Garcia | `src/profile/`, `0003_profile_preferences.sql` |
-| 8 | Plant growth cycle tracking | Brian Gomez Garcia, Joseph Huynh, Joanna Keziah Austin | |
+| 8 | Plant growth cycle tracking | Brian Gomez Garcia, Joseph Huynh, Joanna Keziah Austin | `src/plants/` |
 | 9 | Account settings and verification | Daksha Arvind (name, email change, verification), Thrity Golzari (password change) | `src/settings/AccountSettingsPage.jsx` |

@@ -9,18 +9,6 @@ export const NAV_ITEMS = [
 ];
 
 export const PLANNED_FEATURES = {
-  plants: {
-    title: 'My plants',
-    icon: '🪴',
-    summary: 'Keep a list of every plant you grow, with its species, location and growth stage.',
-    phase: 'Phase 1 · plant growth cycle tracking',
-  },
-  care: {
-    title: 'Care schedule',
-    icon: '💧',
-    summary: 'See which plants need watering, feeding or pruning today, and log care as you do it.',
-    phase: 'Phase 1 · plant growth cycle tracking',
-  },
   identify: {
     title: 'Identify a plant',
     icon: '📷',

@@ -8,6 +8,10 @@ import UpdatePasswordPage from './auth/UpdatePasswordPage.jsx';
 import { GuestOnly, RequireAuth } from './auth/RouteGuards.jsx';
 import { supabaseConfigured } from './lib/supabase.js';
 import OnboardingPage from './onboarding/OnboardingPage.jsx';
+import CarePage from './plants/CarePage.jsx';
+import PlantDetailPage from './plants/PlantDetailPage.jsx';
+import PlantFormPage from './plants/PlantFormPage.jsx';
+import PlantsPage from './plants/PlantsPage.jsx';
 import ProfilePage from './profile/ProfilePage.jsx';
 import HomePage from './pages/HomePage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
@@ -49,8 +53,12 @@ export default function App() {
           {/* UC6 Dashboard shell and navigation (Joanna Keziah Austin): every signed-in screen */}
           <Route element={<RequireAuth><AppLayout /></RequireAuth>}>
             <Route index element={<HomePage />} />
-            <Route path="plants" element={<PlannedFeature feature="plants" />} />
-            <Route path="care" element={<PlannedFeature feature="care" />} />
+            {/* UC8 Plant growth cycle tracking (Brian Gomez Garcia, Joseph Huynh, Joanna Keziah Austin) */}
+            <Route path="plants" element={<PlantsPage />} />
+            <Route path="plants/new" element={<PlantFormPage />} />
+            <Route path="plants/:id" element={<PlantDetailPage />} />
+            <Route path="plants/:id/edit" element={<PlantFormPage />} />
+            <Route path="care" element={<CarePage />} />
             <Route path="identify" element={<PlannedFeature feature="identify" />} />
             <Route path="community" element={<PlannedFeature feature="community" />} />
             <Route path="settings" element={<SettingsPage />} />
