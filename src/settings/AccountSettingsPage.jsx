@@ -11,12 +11,12 @@ import { friendlyAuthError, validateDisplayName, validateEmail } from '../lib/va
  * Thrity Golzari: password change section (see placeholder below).
  */
 export default function AccountSettingsPage() {
-  const { user, profile, refreshProfile, signOut } = useAuth();
+  const { user, profile, refreshProfile } = useAuth();
 
   return (
     <main className="page settings">
       <p>
-        <Link to="/">← Back</Link>
+        <Link to="/settings">← Settings</Link>
       </p>
       <h1>Account settings</h1>
       <VerificationStatus user={user} />
@@ -36,9 +36,6 @@ export default function AccountSettingsPage() {
           Update location or skill level
         </Link>
       </section>
-      <button type="button" className="btn secondary" onClick={signOut}>
-        Log out
-      </button>
     </main>
   );
 }

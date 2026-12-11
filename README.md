@@ -54,7 +54,7 @@ whose `user_id` (or `id` for profiles) is their own.
 | 3 | Onboarding guide (location + skill level → profile) | Daksha Arvind | `src/onboarding/` |
 | 4 | Hosting setup | Brian Gomez Garcia | |
 | 5 | Backend database | Joseph Huynh | `supabase/`, `scripts/migrate.mjs`, `scripts/plant-demo.mjs` |
-| 6 | Dashboard shell and navigation | Joanna Keziah Austin | `/` (placeholder) |
+| 6 | Dashboard shell and navigation | Joanna Keziah Austin | `src/shell/`, `src/pages/`, `src/settings/SettingsPage.jsx` |
 | 7 | User profile and preferences | Thrity Golzari, Brian Gomez Garcia | |
 | 8 | Plant growth cycle tracking | Brian Gomez Garcia, Joseph Huynh, Joanna Keziah Austin | |
 | 9 | Account settings and verification | Daksha Arvind (name, email change, verification), Thrity Golzari (password) | `src/settings/` |
