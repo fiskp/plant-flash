@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from 'rea
 import { supabase } from '../lib/supabase.js';
 
 const AuthContext = createContext(null);
+const RECOVERY_KEY = 'ga:password-recovery';
 
 /**
  * Holds the signed-in Supabase session and the user's profile row, and keeps both
@@ -11,6 +12,15 @@ export function AuthProvider({ children }) {
   const [session, setSession] = useState(null);
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
+  // True after the user arrives from a password reset email, until they set a new password.
+  // Kept in sessionStorage so reloading /update-password doesn't lose it.
+  const [recovering, setRecovering] = useState(() => sessionStorage.getItem(RECOVERY_KEY) === '1');
+
+  const markRecovering = useCallback((value) => {
+    if (value) sessionStorage.setItem(RECOVERY_KEY, '1');
+    else sessionStorage.removeItem(RECOVERY_KEY);
+    setRecovering(value);
+  }, []);
 
   const loadProfile = useCallback(async (userId) => {
     if (!userId) {
@@ -36,8 +46,10 @@ export function AuthProvider({ children }) {
       if (active) setLoading(false);
     });
 
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+    const { data: listener } = supabase.auth.onAuthStateChange((event, nextSession) => {
       setSession(nextSession);
+      if (event === 'PASSWORD_RECOVERY') markRecovering(true);
+      if (event === 'SIGNED_OUT') markRecovering(false);
       // Defer the query so it doesn't run inside Supabase's auth lock.
       setTimeout(() => loadProfile(nextSession?.user.id), 0);
     });
@@ -46,13 +58,15 @@ export function AuthProvider({ children }) {
       active = false;
       listener.subscription.unsubscribe();
     };
-  }, [loadProfile]);
+  }, [loadProfile, markRecovering]);
 
   const value = {
     session,
     user: session?.user ?? null,
     profile,
     loading,
+    recovering,
+    finishRecovery: () => markRecovering(false),
     refreshProfile: () => loadProfile(session?.user.id),
     signOut: () => supabase.auth.signOut(),
   };
