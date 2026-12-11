@@ -1,0 +1,5 @@
+# Cloudflare Pages project for Gardening Assistant (UC4 hosting, Brian Gomez Garcia).
+# Deploys normally run from .github/workflows/deploy.yml; `npm run deploy` does the same by hand.
+name = "plant-flash"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"

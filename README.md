@@ -6,7 +6,7 @@ Mobile-first web app that helps home gardeners track plants and care schedules.
 
 ## Setup
 
-1. Install Node.js 20+ and clone this repo.
+1. Install Node.js 24 (see `.nvmrc`; 20+ works) and clone this repo.
 2. `npm install`
 3. `cp .env.example .env` and fill in the values from the team Supabase project
    (Project Settings → API for the URL/anon key, Project Settings → Database for `DATABASE_URL`).
@@ -21,9 +21,33 @@ Mobile-first web app that helps home gardeners track plants and care schedules.
 | `npm run dev` | Local dev server |
 | `npm test` | Unit tests (Vitest) |
 | `npm run build` | Production build into `dist/` (Cloudflare Pages build output) |
+| `npm run deploy` | Builds and deploys `dist/` to Cloudflare Pages by hand (needs `npx wrangler login`) |
 | `npm run db:demo -- "Your Full Name"` | Saves a row to the central database and reads it back (environment-setup demo) |
 | `npm run db:migrate` | Applies new SQL migrations to the central database |
 | `npm run db:plants -- you@example.com` | Saves a plant, schedule and care event for that user and reads the schedule back |
+
+## Hosting (Cloudflare Pages)
+
+The app is a static site. GitHub Actions builds and deploys it:
+
+- **CI** (`.github/workflows/ci.yml`): every PR and push to `main` runs `npm ci`, `npm test`, `npm run build`.
+- **Deploy** (`.github/workflows/deploy.yml`): a push to `main` deploys to production; a push to any
+  other branch deploys a preview at `https://<branch>.plant-flash.pages.dev`. The job summary
+  shows the URL.
+- `public/_redirects` sends every path to `index.html` so deep links like `/plants/123` load.
+  `public/_headers` adds security headers and long-term caching for hashed assets.
+
+One-time setup:
+
+1. Cloudflare dashboard → Workers & Pages → Create → Pages → **Direct Upload**, project name
+   `plant-flash`, production branch `main` (or `npx wrangler pages project create plant-flash --production-branch main`).
+2. Cloudflare → My Profile → API Tokens → create a token with **Account · Cloudflare Pages · Edit**.
+3. GitHub repo → Settings → Secrets and variables → Actions:
+   - Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`
+   - Variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (public by design; RLS protects data)
+4. Add the production URL and `https://*.plant-flash.pages.dev/**` to Supabase Auth (below).
+
+Until the secrets exist the deploy workflow skips itself with a notice instead of failing.
 
 ### Supabase Auth settings
 
@@ -54,7 +78,7 @@ whose `user_id` (or `id` for profiles) is their own.
 | 1 | Authentication system (register, log in, email verification) | Daksha Arvind | `src/auth/` |
 | 2 | Password reset flow | Thrity Golzari | `src/auth/ResetPasswordPage.jsx`, `src/auth/UpdatePasswordPage.jsx` |
 | 3 | Onboarding guide (location + skill level → profile) | Daksha Arvind | `src/onboarding/` |
-| 4 | Hosting setup | Brian Gomez Garcia | |
+| 4 | Hosting setup | Brian Gomez Garcia | `.github/workflows/`, `wrangler.toml`, `public/_headers` |
 | 5 | Backend database | Joseph Huynh | `supabase/`, `scripts/migrate.mjs`, `scripts/plant-demo.mjs` |
 | 6 | Dashboard shell and navigation | Joanna Keziah Austin | `src/shell/`, `src/pages/`, `src/settings/SettingsPage.jsx` |
 | 7 | User profile and preferences | Thrity Golzari, Brian Gomez Garcia | `src/profile/`, `0003_profile_preferences.sql` |

@@ -11,7 +11,8 @@
     "db:demo": "node --env-file=.env scripts/db-demo.mjs",
     "demo": "node --env-file=.env scripts/demo.mjs",
     "db:migrate": "node --env-file=.env scripts/migrate.mjs",
-    "db:plants": "node --env-file=.env scripts/plant-demo.mjs"
+    "db:plants": "node --env-file=.env scripts/plant-demo.mjs",
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name=plant-flash"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
@@ -24,5 +25,8 @@
     "pg": "^8.23.1",
     "vite": "^8.3.8",
     "vitest": "^5.1.1"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
