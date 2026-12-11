@@ -48,6 +48,7 @@ export default function LoginPage() {
       </header>
 
       <form onSubmit={handleSubmit} noValidate className="card">
+        <FormMessage kind="success">{location.state?.notice}</FormMessage>
         <FormMessage>
           {serverError}
           {needsVerification && (

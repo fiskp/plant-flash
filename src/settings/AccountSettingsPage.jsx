@@ -25,12 +25,10 @@ export default function AccountSettingsPage() {
       <EmailForm user={user} />
       <PasswordForm email={user.email} />
       <section className="card">
-        <h2>Onboarding answers</h2>
-        <p className="muted">
-          {profile?.location_label} · {profile?.skill_level}
-        </p>
-        <Link className="btn secondary" to="/onboarding">
-          Update location or skill level
+        <h2>Profile and preferences</h2>
+        <p className="muted">Location, skill level, reminders and deleting your account.</p>
+        <Link className="btn secondary" to="/settings/profile">
+          Go to profile and preferences
         </Link>
       </section>
     </main>

@@ -101,3 +101,17 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 
 .empty-state { justify-items: center; text-align: center; }
 .empty-icon { font-size: 2.5rem; }
+
+/* UC7 profile */
+legend { font-weight: 600; margin-bottom: 0.25rem; }
+.field select, .field textarea { font: inherit; padding: 0.7rem; border: 1px solid var(--line); border-radius: 8px; min-height: 44px; background: #fff; }
+.check { display: flex; gap: 0.75rem; align-items: center; min-height: 44px; cursor: pointer; }
+.check input { width: 1.2rem; height: 1.2rem; accent-color: var(--green-700); }
+.details { margin: 0; display: grid; gap: 0.75rem; }
+.details dt { color: var(--muted); font-size: 0.875rem; }
+.details dd { margin: 0; font-weight: 600; }
+.danger { border-color: #efc7c3; }
+.confirm { display: grid; gap: 0.75rem; }
+.confirm p { margin: 0; }
+.btn.danger { background: var(--red); color: #fff; }
+.btn.danger-outline { background: #fff; color: var(--red); border-color: #efc7c3; }

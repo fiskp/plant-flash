@@ -33,12 +33,6 @@ export const PLANNED_FEATURES = {
     summary: 'Share progress with local gardeners, swap tips and earn rewards for consistent care.',
     phase: 'Later phase · community and rewards',
   },
-  profile: {
-    title: 'Profile and preferences',
-    icon: '👤',
-    summary: 'View and edit your profile, location, skill level and app preferences.',
-    phase: 'Phase 1 · user profile and preferences',
-  },
   offline: {
     title: 'Offline mode',
     icon: '📶',

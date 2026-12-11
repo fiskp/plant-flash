@@ -8,6 +8,7 @@ import UpdatePasswordPage from './auth/UpdatePasswordPage.jsx';
 import { GuestOnly, RequireAuth } from './auth/RouteGuards.jsx';
 import { supabaseConfigured } from './lib/supabase.js';
 import OnboardingPage from './onboarding/OnboardingPage.jsx';
+import ProfilePage from './profile/ProfilePage.jsx';
 import HomePage from './pages/HomePage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import PlannedFeature from './pages/PlannedFeature.jsx';
@@ -55,7 +56,8 @@ export default function App() {
             <Route path="settings" element={<SettingsPage />} />
             {/* UC9 Account settings and verification (Daksha Arvind 60%, Thrity Golzari 40%) */}
             <Route path="settings/account" element={<AccountSettingsPage />} />
-            <Route path="settings/profile" element={<PlannedFeature feature="profile" backTo="/settings" backLabel="Back to settings" />} />
+            {/* UC7 User profile and preferences (Thrity Golzari 76%, Brian Gomez Garcia 24%) */}
+            <Route path="settings/profile" element={<ProfilePage />} />
             <Route path="settings/offline" element={<PlannedFeature feature="offline" backTo="/settings" backLabel="Back to settings" />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>

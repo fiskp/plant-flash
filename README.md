@@ -39,11 +39,12 @@ whose `user_id` (or `id` for profiles) is their own.
 
 | Table | Purpose | Migration |
 | --- | --- | --- |
-| `profiles` | Display name, location, skill level, onboarding status (1:1 with `auth.users`) | 0001 |
+| `profiles` | Display name, location, skill level, onboarding status (1:1 with `auth.users`); preferences: units, care reminders, garden types | 0001, 0003 |
 | `plants` | A user's plants: name, species, garden location, planted date, growth stage | 0002 |
 | `care_schedules` | Per-plant recurring care (water, fertilize, prune, …) every N days | 0002 |
 | `care_events` | Care actually done, used to compute when each schedule is next due | 0002 |
 
+`delete_own_account()` (RPC) deletes the caller's auth user; everything they own cascades.
 `seed_demo_garden()` (RPC) adds three sample plants with schedules and history to the caller's garden.
 
 ## Use cases and owners
@@ -56,6 +57,6 @@ whose `user_id` (or `id` for profiles) is their own.
 | 4 | Hosting setup | Brian Gomez Garcia | |
 | 5 | Backend database | Joseph Huynh | `supabase/`, `scripts/migrate.mjs`, `scripts/plant-demo.mjs` |
 | 6 | Dashboard shell and navigation | Joanna Keziah Austin | `src/shell/`, `src/pages/`, `src/settings/SettingsPage.jsx` |
-| 7 | User profile and preferences | Thrity Golzari, Brian Gomez Garcia | |
+| 7 | User profile and preferences | Thrity Golzari, Brian Gomez Garcia | `src/profile/`, `0003_profile_preferences.sql` |
 | 8 | Plant growth cycle tracking | Brian Gomez Garcia, Joseph Huynh, Joanna Keziah Austin | |
 | 9 | Account settings and verification | Daksha Arvind (name, email change, verification), Thrity Golzari (password change) | `src/settings/AccountSettingsPage.jsx` |
