@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "test": "vitest run",
     "db:demo": "node --env-file=.env scripts/db-demo.mjs",
-    "demo": "node --env-file=.env scripts/demo.mjs"
+    "demo": "node --env-file=.env scripts/demo.mjs",
+    "db:migrate": "node --env-file=.env scripts/migrate.mjs",
+    "db:plants": "node --env-file=.env scripts/plant-demo.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
