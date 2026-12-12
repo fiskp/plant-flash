@@ -3,13 +3,14 @@ import { AuthProvider } from './auth/AuthProvider.jsx';
 import CheckEmailPage from './auth/CheckEmailPage.jsx';
 import LoginPage from './auth/LoginPage.jsx';
 import RegisterPage from './auth/RegisterPage.jsx';
+import ResetPasswordPage from './auth/ResetPasswordPage.jsx';
+import UpdatePasswordPage from './auth/UpdatePasswordPage.jsx';
 import { GuestOnly, RequireAuth } from './auth/RouteGuards.jsx';
 import { supabaseConfigured } from './lib/supabase.js';
 import OnboardingPage from './onboarding/OnboardingPage.jsx';
 import HomePage from './pages/HomePage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import PlannedFeature from './pages/PlannedFeature.jsx';
-import { ResetPasswordPlaceholder } from './pages/Placeholders.jsx';
 import AccountSettingsPage from './settings/AccountSettingsPage.jsx';
 import SettingsPage from './settings/SettingsPage.jsx';
 import AppLayout from './shell/AppLayout.jsx';
@@ -40,8 +41,9 @@ export default function App() {
             path="/onboarding"
             element={<RequireAuth allowIncompleteOnboarding><OnboardingPage /></RequireAuth>}
           />
-          {/* Placeholder: replaced by UC2 password reset flow (Thrity Golzari) */}
-          <Route path="/reset-password" element={<ResetPasswordPlaceholder />} />
+          {/* UC2 Password reset flow (Thrity Golzari) */}
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
+          <Route path="/update-password" element={<UpdatePasswordPage />} />
 
           {/* UC6 Dashboard shell and navigation (Joanna Keziah Austin): every signed-in screen */}
           <Route element={<RequireAuth><AppLayout /></RequireAuth>}>

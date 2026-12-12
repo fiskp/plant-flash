@@ -29,7 +29,8 @@ Mobile-first web app that helps home gardeners track plants and care schedules.
 
 Authentication → URL Configuration: set **Site URL** to the deployed URL and add
 `http://localhost:5173/**` plus the Cloudflare Pages preview URL under **Redirect URLs**, so
-verification and email-change links return to the app.
+verification, email-change and password-reset links (`/update-password`) return to the app.
+Under Authentication → Emails, the **Reset password** template's link must use `{{ .ConfirmationURL }}`.
 
 ## Database schema
 
@@ -50,11 +51,11 @@ whose `user_id` (or `id` for profiles) is their own.
 | UC | Feature | Owner | Code |
 | --- | --- | --- | --- |
 | 1 | Authentication system (register, log in, email verification) | Daksha Arvind | `src/auth/` |
-| 2 | Password reset flow | Thrity Golzari | `/reset-password` (placeholder) |
+| 2 | Password reset flow | Thrity Golzari | `src/auth/ResetPasswordPage.jsx`, `src/auth/UpdatePasswordPage.jsx` |
 | 3 | Onboarding guide (location + skill level → profile) | Daksha Arvind | `src/onboarding/` |
 | 4 | Hosting setup | Brian Gomez Garcia | |
 | 5 | Backend database | Joseph Huynh | `supabase/`, `scripts/migrate.mjs`, `scripts/plant-demo.mjs` |
 | 6 | Dashboard shell and navigation | Joanna Keziah Austin | `src/shell/`, `src/pages/`, `src/settings/SettingsPage.jsx` |
 | 7 | User profile and preferences | Thrity Golzari, Brian Gomez Garcia | |
 | 8 | Plant growth cycle tracking | Brian Gomez Garcia, Joseph Huynh, Joanna Keziah Austin | |
-| 9 | Account settings and verification | Daksha Arvind (name, email change, verification), Thrity Golzari (password) | `src/settings/` |
+| 9 | Account settings and verification | Daksha Arvind (name, email change, verification), Thrity Golzari (password change) | `src/settings/AccountSettingsPage.jsx` |

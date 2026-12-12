@@ -81,3 +81,27 @@ describe('friendlyAuthError', () => {
     expect(friendlyAuthError(null)).toBe('');
   });
 });
+
+describe('password reset helpers', () => {
+  it('validates a new password and its confirmation', async () => {
+    const { validateNewPassword } = await import('./validation.js');
+    expect(validateNewPassword({ password: 'garden123', confirm: 'garden123' })).toEqual({});
+    expect(Object.keys(validateNewPassword({ password: 'short', confirm: 'other' })).sort()).toEqual(['confirm', 'password']);
+  });
+
+  it('reads errors from auth redirect URLs', async () => {
+    const { authRedirectError } = await import('./validation.js');
+    expect(authRedirectError('http://localhost:5173/update-password')).toBe('');
+    expect(
+      authRedirectError('http://x/update-password#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid'),
+    ).toBe('This link has expired or was already used.');
+    expect(authRedirectError('http://x/update-password?error=server_error&error_description=Something+broke')).toBe(
+      'Something broke',
+    );
+  });
+
+  it('explains reset-specific auth errors', () => {
+    expect(friendlyAuthError({ message: 'New password should be different from the old password.' })).toMatch(/different/);
+    expect(friendlyAuthError({ message: 'Auth session missing!' })).toMatch(/expired/);
+  });
+});

@@ -27,6 +27,24 @@ export function validatePasswordConfirm(password, confirm) {
   return password === confirm ? '' : 'Passwords do not match.';
 }
 
+/** New password + confirmation (reset flow and account settings). Returns { field: message }. */
+export function validateNewPassword({ password, confirm }) {
+  const errors = { password: validatePassword(password), confirm: validatePasswordConfirm(password, confirm) };
+  return Object.fromEntries(Object.entries(errors).filter(([, msg]) => msg));
+}
+
+/** Reads the error Supabase appends to an auth redirect (e.g. an expired reset link), or ''. */
+export function authRedirectError(url) {
+  const { search, hash } = new URL(url);
+  for (const part of [hash.replace(/^#/, ''), search.replace(/^\?/, '')]) {
+    const params = new URLSearchParams(part);
+    if (params.get('error_code') === 'otp_expired') return 'This link has expired or was already used.';
+    const description = params.get('error_description');
+    if (description) return description.replace(/\+/g, ' ');
+  }
+  return '';
+}
+
 export function validateDisplayName(name) {
   const value = (name ?? '').trim();
   if (!value) return 'Enter a name so we know what to call you.';
@@ -54,6 +72,10 @@ export function friendlyAuthError(error) {
   if (msg.includes('already registered') || msg.includes('already been registered'))
     return 'An account with that email already exists. Try logging in instead.';
   if (msg.includes('rate limit') || error.status === 429) return 'Too many attempts. Wait a minute and try again.';
+  if (msg.includes('should be different from the old password'))
+    return 'Choose a new password that is different from your current one.';
+  if (msg.includes('auth session missing'))
+    return 'Your reset link has expired. Request a new one.';
   if (msg.includes('same') && msg.includes('email')) return 'That is already your current email.';
   return error.message || 'Something went wrong. Please try again.';
 }

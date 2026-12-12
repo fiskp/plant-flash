@@ -3,12 +3,13 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../auth/AuthProvider.jsx';
 import { Field, FormMessage } from '../auth/Field.jsx';
 import { redirectTo, supabase } from '../lib/supabase.js';
-import { friendlyAuthError, validateDisplayName, validateEmail } from '../lib/validation.js';
+import NewPasswordFields from '../auth/NewPasswordFields.jsx';
+import { friendlyAuthError, validateDisplayName, validateEmail, validateNewPassword } from '../lib/validation.js';
 
 /**
  * UC9 Account settings and verification.
  * Daksha Arvind: display name, email change + verification status.
- * Thrity Golzari: password change section (see placeholder below).
+ * Thrity Golzari: password change (PasswordForm).
  */
 export default function AccountSettingsPage() {
   const { user, profile, refreshProfile } = useAuth();
@@ -22,11 +23,7 @@ export default function AccountSettingsPage() {
       <VerificationStatus user={user} />
       <DisplayNameForm userId={user.id} current={profile?.display_name ?? ''} onSaved={refreshProfile} />
       <EmailForm user={user} />
-      <section className="card">
-        <h2>Password</h2>
-        {/* Password change belongs to Thrity Golzari's share of UC9 / UC2. */}
-        <p className="muted">Changing your password is coming soon.</p>
-      </section>
+      <PasswordForm email={user.email} />
       <section className="card">
         <h2>Onboarding answers</h2>
         <p className="muted">
@@ -142,6 +139,68 @@ function EmailForm({ user }) {
       />
       <button type="submit" className="btn primary" disabled={saving}>
         {saving ? 'Sending link…' : 'Send verification link'}
+      </button>
+    </form>
+  );
+}
+
+/** UC9, Thrity Golzari's share: change password after confirming the current one. */
+function PasswordForm({ email }) {
+  const empty = { current: '', password: '', confirm: '' };
+  const [values, setValues] = useState(empty);
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState({ kind: '', text: '' });
+  const [saving, setSaving] = useState(false);
+  const set = (patch) => setValues((v) => ({ ...v, ...patch }));
+
+  async function save(e) {
+    e.preventDefault();
+    setStatus({ kind: '', text: '' });
+    const nextErrors = validateNewPassword(values);
+    if (!values.current) nextErrors.current = 'Enter your current password.';
+    else if (values.current === values.password) nextErrors.password = 'Choose a password different from your current one.';
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length) return;
+
+    setSaving(true);
+    // Re-check the current password so an unattended signed-in device can't change it.
+    const { error: checkError } = await supabase.auth.signInWithPassword({ email, password: values.current });
+    if (checkError) {
+      setSaving(false);
+      const wrong = /invalid login credentials/i.test(checkError.message ?? '');
+      if (wrong) setErrors({ current: 'That is not your current password.' });
+      else setStatus({ kind: 'error', text: friendlyAuthError(checkError) });
+      return;
+    }
+    const { error } = await supabase.auth.updateUser({ password: values.password });
+    setSaving(false);
+    if (error) {
+      setStatus({ kind: 'error', text: friendlyAuthError(error) });
+      return;
+    }
+    setValues(empty);
+    setStatus({ kind: 'success', text: 'Password changed. Use your new password next time you log in.' });
+  }
+
+  return (
+    <form className="card" onSubmit={save} noValidate>
+      <h2>Change password</h2>
+      <FormMessage kind={status.kind}>{status.text}</FormMessage>
+      <Field
+        id="currentPassword"
+        label="Current password"
+        type="password"
+        autoComplete="current-password"
+        value={values.current}
+        onChange={(e) => set({ current: e.target.value })}
+        error={errors.current}
+      />
+      <NewPasswordFields idPrefix="new" values={values} errors={errors} onChange={set} />
+      <p className="hint">
+        Forgot your current password? <Link to="/reset-password">Reset it by email</Link>.
+      </p>
+      <button type="submit" className="btn primary" disabled={saving}>
+        {saving ? 'Saving…' : 'Change password'}
       </button>
     </form>
   );
