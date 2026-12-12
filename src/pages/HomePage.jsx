@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../auth/AuthProvider.jsx';
 import { SKILL_LEVELS } from '../lib/validation.js';
+import TodayCare from '../plants/TodayCare.jsx';
 import { tipForSkill } from '../shell/navigation.js';
 
 const QUICK_ACTIONS = [
@@ -24,13 +25,7 @@ export default function HomePage() {
         </p>
       </header>
 
-      <section className="card" aria-labelledby="today-heading">
-        <h2 id="today-heading">Today’s care</h2>
-        <p className="muted">Add your plants to see what needs watering, feeding or pruning today.</p>
-        <Link className="btn primary" to="/plants">
-          Go to my plants
-        </Link>
-      </section>
+      <TodayCare />
 
       <section aria-labelledby="actions-heading">
         <h2 id="actions-heading">Quick actions</h2>
