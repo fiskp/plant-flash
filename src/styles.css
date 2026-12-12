@@ -73,3 +73,31 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
 .summary button { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
 .wizard-nav { display: flex; gap: 0.75rem; justify-content: flex-end; }
 .wizard-nav .btn { flex: 1; }
+
+/* UC6 app shell: header, scrolling content, bottom tab bar on mobile */
+.skip-link { position: absolute; left: -999px; top: 0.5rem; background: #fff; padding: 0.5rem 1rem; border-radius: 8px; z-index: 20; }
+.skip-link:focus { left: 0.5rem; }
+.app-header { position: sticky; top: 0; z-index: 10; background: var(--green-900); padding: 0.75rem 1rem; }
+.brand { color: #fff; font-weight: 700; text-decoration: none; }
+.app-content { padding-bottom: 5rem; }
+.app-content:focus { outline: none; }
+.tab-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 10; display: flex; justify-content: center; background: #fff; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+.tab { flex: 1; max-width: 6.5rem; min-height: 56px; display: grid; place-items: center; align-content: center; gap: 0.1rem; font-size: 0.75rem; font-weight: 600; color: var(--muted); text-decoration: none; }
+.tab-icon { font-size: 1.25rem; line-height: 1; }
+.tab[aria-current='page'] { color: var(--green-900); box-shadow: inset 0 3px 0 var(--green-700); }
+a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--green-700); outline-offset: 2px; }
+
+.tile-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.tile { display: grid; gap: 0.35rem; justify-items: start; padding: 1rem; min-height: 5.5rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); font-weight: 600; text-decoration: none; }
+.tile span { font-size: 1.5rem; }
+.tip { background: var(--green-100); border-color: transparent; }
+
+.list { list-style: none; margin: 0; padding: 0.25rem 0; gap: 0; }
+.list > li + li { border-top: 1px solid var(--line); }
+.list-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1.25rem; min-height: 56px; color: var(--ink); text-decoration: none; }
+.list-row > span:nth-child(2) { display: grid; flex: 1; }
+.list-icon { font-size: 1.25rem; }
+.chevron { color: var(--muted); font-size: 1.5rem; }
+
+.empty-state { justify-items: center; text-align: center; }
+.empty-icon { font-size: 2.5rem; }

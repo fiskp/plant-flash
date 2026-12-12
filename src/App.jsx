@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './auth/AuthProvider.jsx';
 import CheckEmailPage from './auth/CheckEmailPage.jsx';
 import LoginPage from './auth/LoginPage.jsx';
@@ -6,8 +6,13 @@ import RegisterPage from './auth/RegisterPage.jsx';
 import { GuestOnly, RequireAuth } from './auth/RouteGuards.jsx';
 import { supabaseConfigured } from './lib/supabase.js';
 import OnboardingPage from './onboarding/OnboardingPage.jsx';
-import { HomePlaceholder, ResetPasswordPlaceholder } from './pages/Placeholders.jsx';
+import HomePage from './pages/HomePage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
+import PlannedFeature from './pages/PlannedFeature.jsx';
+import { ResetPasswordPlaceholder } from './pages/Placeholders.jsx';
 import AccountSettingsPage from './settings/AccountSettingsPage.jsx';
+import SettingsPage from './settings/SettingsPage.jsx';
+import AppLayout from './shell/AppLayout.jsx';
 
 export default function App() {
   if (!supabaseConfigured) {
@@ -35,13 +40,23 @@ export default function App() {
             path="/onboarding"
             element={<RequireAuth allowIncompleteOnboarding><OnboardingPage /></RequireAuth>}
           />
-          {/* UC9 Account settings and verification (Daksha Arvind 60%, Thrity Golzari 40%) */}
-          <Route path="/settings/account" element={<RequireAuth><AccountSettingsPage /></RequireAuth>} />
-
-          {/* Placeholders: replaced by UC2 (Thrity Golzari) and UC6 dashboard shell (Joanna Keziah Austin) */}
+          {/* Placeholder: replaced by UC2 password reset flow (Thrity Golzari) */}
           <Route path="/reset-password" element={<ResetPasswordPlaceholder />} />
-          <Route path="/" element={<RequireAuth><HomePlaceholder /></RequireAuth>} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+
+          {/* UC6 Dashboard shell and navigation (Joanna Keziah Austin): every signed-in screen */}
+          <Route element={<RequireAuth><AppLayout /></RequireAuth>}>
+            <Route index element={<HomePage />} />
+            <Route path="plants" element={<PlannedFeature feature="plants" />} />
+            <Route path="care" element={<PlannedFeature feature="care" />} />
+            <Route path="identify" element={<PlannedFeature feature="identify" />} />
+            <Route path="community" element={<PlannedFeature feature="community" />} />
+            <Route path="settings" element={<SettingsPage />} />
+            {/* UC9 Account settings and verification (Daksha Arvind 60%, Thrity Golzari 40%) */}
+            <Route path="settings/account" element={<AccountSettingsPage />} />
+            <Route path="settings/profile" element={<PlannedFeature feature="profile" backTo="/settings" backLabel="Back to settings" />} />
+            <Route path="settings/offline" element={<PlannedFeature feature="offline" backTo="/settings" backLabel="Back to settings" />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
         </Routes>
       </AuthProvider>
     </BrowserRouter>
