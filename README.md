@@ -2,59 +2,70 @@
 
 Mobile-first web app that helps home gardeners track plants and care schedules.
 
-**Stack:** React + Vite (static site, hosted on Cloudflare Pages) · Supabase (Postgres database + Auth)
+**Stack:** React + Vite · Supabase (Postgres database + Auth)
 
-## Setup
+## Run it locally
 
-1. Install Node.js 24 (see `.nvmrc`; 20+ works) and clone this repo.
-2. `npm install`
-3. `cp .env.example .env` and fill in the values from the team Supabase project
-   (Project Settings → API for the URL/anon key, Project Settings → Database for `DATABASE_URL`).
-   Never commit `.env`.
-4. `npm run db:migrate` applies `supabase/migrations/*.sql` in order and records each one in
-   `public.schema_migrations`, so re-running only applies new files. Add `-- --seed` to give every
-   user without plants a demo garden. (Pasting the files into the SQL Editor in order also works.)
-5. `npm run dev` and open the printed URL.
+The team's Supabase database is already set up (tables, security rules, sample-data function), so
+you only need the code and the connection values.
+
+### 1. Install the tools
+
+- [Node.js](https://nodejs.org) 24 (20 or newer works). Check with `node -v`.
+- [Git](https://git-scm.com), with access to this repository.
+
+### 2. Get the code
+
+```
+git clone https://github.com/fiskp/plant-flash.git
+cd plant-flash
+npm install
+```
+
+### 3. Add the connection values
+
+```
+cp .env.example .env
+```
+
+Open `.env` and fill in the three values. Get them from the team Supabase project (the **Connect**
+button at the top of the dashboard), or ask a teammate who has them. Never commit `.env` or share
+it publicly; it is already in `.gitignore`.
+
+| Variable | Where to find it |
+| --- | --- |
+| `VITE_SUPABASE_URL` | Connect → **App Frameworks** → React / Vite. Looks like `https://<project-ref>.supabase.co` |
+| `VITE_SUPABASE_ANON_KEY` | Same screen. Supabase may label it `VITE_SUPABASE_PUBLISHABLE_KEY` (`sb_publishable_…`); paste the value under the name `VITE_SUPABASE_ANON_KEY` |
+| `DATABASE_URL` | Connect → **Connection String** → URI → **Session pooler**. Replace `[YOUR-PASSWORD]` with the database password. Only needed for the `db:` scripts below |
+
+### 4. Start the app
+
+```
+npm run dev
+```
+
+Open http://localhost:5173. If you see "Supabase is not configured", check the variable names in
+`.env`, then stop the server (Ctrl-C) and run `npm run dev` again: Vite only reads `.env` at startup.
+
+### 5. Try it
+
+1. **Create your account** and click the verification link in the email.
+2. Finish onboarding (location and skill level).
+3. On **Plants**, tap "Or try it with 3 sample plants", or add your own.
+4. Explore Care, Settings → Profile and Settings → Account.
+
+### Commands
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Local dev server |
-| `npm test` | Unit tests (Vitest) |
-| `npm run build` | Production build into `dist/` (Cloudflare Pages build output) |
-| `npm run deploy` | Builds and deploys `dist/` to Cloudflare Pages by hand (needs `npx wrangler login`) |
-| `npm run db:demo -- "Your Full Name"` | Saves a row to the central database and reads it back (environment-setup demo) |
-| `npm run db:migrate` | Applies new SQL migrations to the central database |
-| `npm run db:plants -- you@example.com` | Saves a plant, schedule and care event for that user and reads the schedule back |
+| `npm run dev` | Starts the app at http://localhost:5173 and reloads on save |
+| `npm test` | Runs the unit tests (Vitest) |
+| `npm run build` | Production build into `dist/` |
+| `npm run db:demo -- "Your Full Name"` | Saves a row to the central database and reads it back (environment-setup evidence) |
+| `npm run db:plants -- you@example.com` | Saves a plant, care schedule and care event for that registered user and reads the schedule back |
 
-## Hosting (Cloudflare Pages)
-
-The app is a static site. GitHub Actions builds and deploys it:
-
-- **CI** (`.github/workflows/ci.yml`): every PR and push to `main` runs `npm ci`, `npm test`, `npm run build`.
-- **Deploy** (`.github/workflows/deploy.yml`): a push to `main` deploys to production; a push to any
-  other branch deploys a preview at `https://<branch>.plant-flash.pages.dev`. The job summary
-  shows the URL.
-- `public/_redirects` sends every path to `index.html` so deep links like `/plants/123` load.
-  `public/_headers` adds security headers and long-term caching for hashed assets.
-
-One-time setup:
-
-1. Cloudflare dashboard → Workers & Pages → Create → Pages → **Direct Upload**, project name
-   `plant-flash`, production branch `main` (or `npx wrangler pages project create plant-flash --production-branch main`).
-2. Cloudflare → My Profile → API Tokens → create a token with **Account · Cloudflare Pages · Edit**.
-3. GitHub repo → Settings → Secrets and variables → Actions:
-   - Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`
-   - Variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (public by design; RLS protects data)
-4. Add the production URL and `https://*.plant-flash.pages.dev/**` to Supabase Auth (below).
-
-Until the secrets exist the deploy workflow skips itself with a notice instead of failing.
-
-### Supabase Auth settings
-
-Authentication → URL Configuration: set **Site URL** to the deployed URL and add
-`http://localhost:5173/**` plus the Cloudflare Pages preview URL under **Redirect URLs**, so
-verification, email-change and password-reset links (`/update-password`) return to the app.
-Under Authentication → Emails, the **Reset password** template's link must use `{{ .ConfirmationURL }}`.
+The `db:` commands need `DATABASE_URL` in `.env`. For `db:plants`, use the email of an account
+you registered in the app (Supabase → Authentication → Users lists them).
 
 ## Database schema
 
